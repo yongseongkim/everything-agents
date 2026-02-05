@@ -1,0 +1,62 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Running Bash command...'",
+            "description": "Log bash commands"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Writing file: $CLAUDE_FILE_PATH'",
+            "description": "Log file writes"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'git commit'; then echo '✅ Commit created'; fi",
+            "description": "Confirm git commits"
+          }
+        ]
+      }
+    ],
+    "PreCommit": [
+      {
+        "type": "command",
+        "command": "git diff --cached --name-only | head -20",
+        "description": "Show files being committed"
+      },
+      {
+        "type": "command",
+        "command": "if git diff --cached --name-only | grep -E '\\.(env|key|pem|secret)$'; then echo '⚠️ WARNING: Potentially sensitive files staged!' && exit 1; fi",
+        "description": "Block sensitive files from commit"
+      },
+      {
+        "type": "command",
+        "command": "if git diff --cached | grep -E 'console\\.log|print\\('; then echo '⚠️ WARNING: Debug statements detected'; fi",
+        "description": "Warn about debug statements"
+      }
+    ],
+    "PostCommit": [
+      {
+        "type": "command",
+        "command": "echo '✅ Commit successful: '$(git rev-parse --short HEAD)",
+        "description": "Confirm commit hash"
+      }
+    ]
+  }
+}
