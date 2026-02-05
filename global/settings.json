@@ -1,0 +1,44 @@
+{
+  "$schema": "https://claude.ai/schemas/settings.json",
+  "model": "sonnet",
+  "preferredNotifChannel": "terminal_bell",
+  "theme": "dark",
+  "terminal": {
+    "shell": "/bin/zsh"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(npm run:*)",
+      "Bash(pytest:*)",
+      "Bash(go test:*)",
+      "Bash(ruff:*)",
+      "Bash(mypy:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(git push --force)",
+      "Bash(git reset --hard)"
+    ]
+  },
+  "contextProviders": {
+    "enabled": true,
+    "maxFiles": 50,
+    "maxFileSize": 100000
+  },
+  "agentSettings": {
+    "defaultModel": "sonnet",
+    "modelOverrides": {
+      "architect": "opus",
+      "security-reviewer": "sonnet"
+    },
+    "maxConcurrentAgents": 3
+  },
+  "editor": {
+    "formatOnSave": true,
+    "tabSize": 2
+  }
+}
