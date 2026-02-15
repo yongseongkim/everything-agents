@@ -1,5 +1,5 @@
 ---
-description: Review code for quality, security, and best practices
+description: Review code for quality and best practices
 ---
 
 # /code-review Command
@@ -18,11 +18,6 @@ Perform a comprehensive code review on specified files or recent changes.
 - [ ] Logic handles edge cases
 - [ ] Error handling is comprehensive
 - [ ] No obvious bugs
-
-**Security**
-- [ ] No hardcoded secrets
-- [ ] Input validation present
-- [ ] No injection vulnerabilities
 
 **Performance**
 - [ ] No N+1 queries

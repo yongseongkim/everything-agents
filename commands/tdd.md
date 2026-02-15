@@ -67,14 +67,12 @@ Improving code while keeping tests green.
 ## Test Structure
 
 ```python
-def test_[unit]_[scenario]_[expected]():
-    # Arrange
-    [setup test data]
+def test_[unit]_[situation]_[expected]():
+    # Situation
+    [setup test data and context]
 
-    # Act
+    # Expected
     result = [call function under test]
-
-    # Assert
     assert [expected outcome]
 ```
 
