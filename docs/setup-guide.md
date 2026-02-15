@@ -52,14 +52,16 @@ ln -s /path/to/everything-agents/commands/*.md ~/.claude/commands/
 
 ```bash
 mkdir -p ~/.claude/rules/common
+mkdir -p ~/.claude/rules/kotlin
+mkdir -p ~/.claude/rules/rust
 mkdir -p ~/.claude/rules/python
 mkdir -p ~/.claude/rules/typescript
-mkdir -p ~/.claude/rules/golang
 
 ln -s /path/to/everything-agents/rules/common/*.md ~/.claude/rules/common/
+ln -s /path/to/everything-agents/rules/kotlin/*.md ~/.claude/rules/kotlin/
+ln -s /path/to/everything-agents/rules/rust/*.md ~/.claude/rules/rust/
 ln -s /path/to/everything-agents/rules/python/*.md ~/.claude/rules/python/
 ln -s /path/to/everything-agents/rules/typescript/*.md ~/.claude/rules/typescript/
-ln -s /path/to/everything-agents/rules/golang/*.md ~/.claude/rules/golang/
 ```
 
 ## Configuration Files
@@ -111,7 +113,7 @@ cp hooks/hooks.json ~/.claude/hooks.json
 
 ## Available Components
 
-### Agents (8)
+### Agents (6)
 
 | Agent | Purpose |
 |-------|---------|
@@ -119,12 +121,10 @@ cp hooks/hooks.json ~/.claude/hooks.json
 | architect | System design |
 | tdd-guide | Test-driven development |
 | code-reviewer | Code quality review |
-| security-reviewer | Security analysis |
 | build-error-resolver | Build error fixes |
-| refactor-cleaner | Code cleanup |
 | doc-updater | Documentation maintenance |
 
-### Commands (6)
+### Commands (5)
 
 | Command | Description |
 |---------|-------------|
@@ -132,23 +132,18 @@ cp hooks/hooks.json ~/.claude/hooks.json
 | `/tdd` | Test-driven development workflow |
 | `/code-review` | Review code quality |
 | `/build-fix` | Fix build errors |
-| `/refactor-clean` | Clean up dead code |
 | `/commit-pr` | Verified commit and PR workflow |
 
 ### Rules
 
 **Common** (apply to all languages):
-- coding-style.md
-- security.md
-- testing.md
-- git-workflow.md
-- agents.md
-- performance.md
+- rules.md (code style, testing, git, agents, performance)
 
 **Language-specific**:
+- kotlin/kotlin.md
+- rust/rust.md
 - python/python.md
 - typescript/typescript.md
-- golang/golang.md
 
 ## Updating
 

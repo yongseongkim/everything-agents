@@ -15,7 +15,9 @@ npm run build 2>&1 | head -100
 # or
 python -m py_compile src/**/*.py 2>&1
 # or
-go build ./... 2>&1
+./gradlew build 2>&1
+# or
+cargo build 2>&1
 ```
 
 ### 2. Categorize Error

@@ -14,7 +14,8 @@
       "Bash(git branch:*)",
       "Bash(npm run:*)",
       "Bash(pytest:*)",
-      "Bash(go test:*)",
+      "Bash(cargo:*)",
+      "Bash(./gradlew:*)",
       "Bash(ruff:*)",
       "Bash(mypy:*)"
     ],
@@ -32,8 +33,7 @@
   "agentSettings": {
     "defaultModel": "sonnet",
     "modelOverrides": {
-      "architect": "opus",
-      "security-reviewer": "sonnet"
+      "architect": "opus"
     },
     "maxConcurrentAgents": 3
   },

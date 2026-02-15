@@ -56,16 +56,14 @@ Examples:
 - `test_user_login_with_valid_credentials_returns_token`
 - `test_payment_with_insufficient_funds_raises_error`
 
-### Arrange-Act-Assert Pattern
+### Situation / Expected Pattern
 ```python
-def test_example():
-    # Arrange - Set up test data and dependencies
+def test_authenticate_valid_credentials_returns_authenticated():
+    # Situation - user exists with known credentials
     user = create_test_user(email="test@example.com")
 
-    # Act - Execute the code under test
+    # Expected - authentication succeeds and returns user info
     result = authenticate(user.email, "password")
-
-    # Assert - Verify the expected outcome
     assert result.is_authenticated
     assert result.user_id == user.id
 ```
@@ -81,7 +79,6 @@ def test_example():
 ## Coverage Requirements
 
 - **Overall**: 80% minimum
-- **Critical paths**: 100% (auth, payments, data mutations)
 - **New code**: 90% minimum
 
 ## Test Quality Checklist

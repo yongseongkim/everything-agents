@@ -23,7 +23,9 @@ npm run build 2>&1 | head -100
 # or
 python -m py_compile src/*.py 2>&1
 # or
-go build ./... 2>&1
+./gradlew build 2>&1
+# or
+cargo build 2>&1
 ```
 
 ### 2. Categorize Error
@@ -88,25 +90,45 @@ SyntaxError: invalid syntax
 ```
 **Fix**: Check for missing colons, brackets, indentation
 
-### Go
+### Kotlin
 
-#### Unused Import
+#### Unresolved Reference
 ```
-imported and not used: "fmt"
+Unresolved reference: foo
 ```
-**Fix**: Remove unused import or use it
+**Fix**: Check import, add dependency, or fix spelling
+
+#### Null Safety
+```
+Only safe (?.) or non-null asserted (!!) calls are allowed
+```
+**Fix**: Add null check with `?.`, `?:`, or `let`
 
 #### Type Mismatch
 ```
-cannot use x (type int) as type string
+Type mismatch: inferred type is String? but String was expected
 ```
-**Fix**: Add conversion or fix type
+**Fix**: Handle nullable type with safe call or `requireNotNull`
 
-#### Undefined Variable
+### Rust
+
+#### Borrow Checker
 ```
-undefined: foo
+cannot borrow `x` as mutable because it is also borrowed as immutable
 ```
-**Fix**: Declare variable or check scope
+**Fix**: Restructure to avoid overlapping borrows
+
+#### Missing Trait
+```
+the trait `Display` is not implemented for `MyType`
+```
+**Fix**: Derive or implement the required trait
+
+#### Ownership Move
+```
+value used here after move
+```
+**Fix**: Clone, borrow with `&`, or restructure ownership
 
 ## Resolution Workflow
 
@@ -155,14 +177,17 @@ python -m py_compile file.py  # Syntax check
 mypy src/ --show-error-codes  # Type check
 python -c "import sys; print(sys.path)"  # Check import paths
 
-# Go
-go build -v ./...  # Verbose build
-go vet ./...  # Static analysis
+# Kotlin
+./gradlew build  # Full build
+./gradlew compileKotlin  # Compile only
+
+# Rust
+cargo build  # Build
+cargo clippy  # Lint
 
 # General
 npm ls  # Show dependency tree
 pip list  # Show installed packages
-go mod graph  # Show module graph
 ```
 
 ## Common Quick Fixes

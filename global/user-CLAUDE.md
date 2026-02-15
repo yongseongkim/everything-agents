@@ -25,8 +25,7 @@ When generating documentation:
 
 ### Formatting
 - 2 spaces for indentation (JS/TS/JSON)
-- 4 spaces for Python
-- Tabs for Go
+- 4 spaces for Python and Kotlin
 
 ### Naming
 - Descriptive but concise
@@ -50,7 +49,7 @@ When reviewing my code:
 - Be direct about issues
 - Suggest specific fixes
 - Don't be overly polite
-- Focus on correctness and security first
+- Focus on correctness first
 
 ## Task Handling
 
@@ -68,9 +67,10 @@ Always verify:
 
 ## Languages Priority
 
-1. **Python** - Primary language
-2. **TypeScript** - Frontend and Node.js
-3. **Go** - Performance-critical services
+1. **Kotlin** - Server-side
+2. **Rust** - General / performance-critical
+3. **TypeScript** - Frontend and Node.js
+4. **Python** - Scripts and data
 
 ## Testing
 
